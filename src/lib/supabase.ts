@@ -14,6 +14,7 @@ export function getSupabase(): SupabaseClient {
 export type SessionAuth = {
   getSession(): Promise<{ data: { session: { user: { id: string } } | null } }>;
   signInAnonymously(): Promise<{ data: { user: { id: string } | null }; error: unknown }>;
+  signOut(options: { scope: 'local' }): Promise<unknown>;
 };
 
 const pending = new WeakMap<SessionAuth, Promise<string>>();
@@ -23,10 +24,25 @@ const pending = new WeakMap<SessionAuth, Promise<string>>();
  * Las llamadas simultáneas comparten el mismo inicio, para no crear dos identidades.
  */
 export function ensureSession(auth: SessionAuth = getSupabase().auth): Promise<string> {
+  return shared(auth, () => startSession(auth));
+}
+
+/**
+ * Cambia la sesión guardada por una anónima nueva. Hace falta cuando su usuario ya no existe en
+ * el servidor: el token sigue siendo válido hasta caducar y el navegador no lo sabe.
+ */
+export function renewSession(auth: SessionAuth = getSupabase().auth): Promise<string> {
+  return shared(auth, async () => {
+    await auth.signOut({ scope: 'local' });
+    return startSession(auth);
+  });
+}
+
+function shared(auth: SessionAuth, start: () => Promise<string>): Promise<string> {
   const inFlight = pending.get(auth);
   if (inFlight) return inFlight;
 
-  const started = startSession(auth).finally(() => {
+  const started = start().finally(() => {
     pending.delete(auth);
   });
   pending.set(auth, started);
