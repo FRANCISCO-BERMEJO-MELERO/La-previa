@@ -63,8 +63,14 @@ import {
 function deps(response: { data: unknown; error: { message: string } | null }) {
   const rpc = vi.fn<ActionDeps['rpc']>(() => Promise.resolve(response));
   const ensureSession = vi.fn(() => Promise.resolve('u1'));
-  return { rpc, ensureSession };
+  const renewSession = vi.fn(() => Promise.resolve('u2'));
+  return { rpc, ensureSession, renewSession };
 }
+
+const orphanSessionError = {
+  message:
+    'insert or update on table "room_players" violates foreign key constraint "room_players_user_id_fkey"',
+};
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -304,6 +310,45 @@ describe('acciones', () => {
     d.ensureSession.mockImplementation(() => Promise.reject(new Error('not_authenticated')));
     await expect(createRoom('Fran', d)).resolves.toEqual({ ok: false, error: 'not_authenticated' });
     expect(d.rpc).not.toHaveBeenCalled();
+  });
+
+  it('si el usuario de la sesión ya no existe, crea otra sesión y reintenta una vez', async () => {
+    const d = deps({ data: lobbySnapshot(), error: null });
+    d.rpc.mockImplementationOnce(() => Promise.resolve({ data: null, error: orphanSessionError }));
+    await expect(createRoom('Fran', d)).resolves.toEqual({ ok: true, data: lobbySnapshot() });
+    expect(d.renewSession).toHaveBeenCalledTimes(1);
+    expect(d.rpc).toHaveBeenCalledTimes(2);
+    expect(d.rpc).toHaveBeenLastCalledWith('create_room', { name: 'Fran' });
+  });
+
+  it('al unirse con una sesión huérfana también se recupera', async () => {
+    const d = deps({ data: lobbySnapshot(), error: null });
+    d.rpc.mockImplementationOnce(() => Promise.resolve({ data: null, error: orphanSessionError }));
+    await expect(joinRoom('KTRM', 'Lucía', d)).resolves.toEqual({
+      ok: true,
+      data: lobbySnapshot(),
+    });
+    expect(d.renewSession).toHaveBeenCalledTimes(1);
+  });
+
+  it('si tras renovar la sesión sigue fallando, no reintenta más y es un error inesperado', async () => {
+    const d = deps({ data: null, error: orphanSessionError });
+    await expect(createRoom('Fran', d)).resolves.toEqual({ ok: false, error: 'unknown' });
+    expect(d.renewSession).toHaveBeenCalledTimes(1);
+    expect(d.rpc).toHaveBeenCalledTimes(2);
+  });
+
+  it('si no se puede renovar la sesión, lo dice', async () => {
+    const d = deps({ data: null, error: orphanSessionError });
+    d.renewSession.mockImplementation(() => Promise.reject(new Error('not_authenticated')));
+    await expect(createRoom('Fran', d)).resolves.toEqual({ ok: false, error: 'not_authenticated' });
+    expect(d.rpc).toHaveBeenCalledTimes(1);
+  });
+
+  it('otros errores no renuevan la sesión', async () => {
+    const d = deps({ data: null, error: { message: 'name_taken' } });
+    await joinRoom('KTRM', 'Fran', d);
+    expect(d.renewSession).not.toHaveBeenCalled();
   });
 });
 

@@ -5,7 +5,8 @@ import { inDados } from '@/test/fixtures';
 function deps(response: { data: unknown; error: { message: string } | null }) {
   const rpc = vi.fn<ActionDeps['rpc']>(() => Promise.resolve(response));
   const ensureSession = vi.fn(() => Promise.resolve('u1'));
-  return { rpc, ensureSession };
+  const renewSession = vi.fn(() => Promise.resolve('u2'));
+  return { rpc, ensureSession, renewSession };
 }
 
 describe('acciones de A dados', () => {

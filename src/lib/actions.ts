@@ -3,7 +3,7 @@ import type { OptionalRole } from '@/games/luna-llena/roles';
 import type { AvatarId } from './avatars';
 import { isErrorCode, type ActionError } from './copy';
 import { parseSnapshot, type DadosMode, type Snapshot } from './snapshot';
-import { ensureSession, getSupabase } from './supabase';
+import { ensureSession, getSupabase, renewSession } from './supabase';
 
 export type ActionResult<T> = { ok: true; data: T } | { ok: false; error: ActionError };
 
@@ -12,11 +12,13 @@ type RpcResponse = { data: unknown; error: { message: string } | null };
 /** Dependencias de las acciones; en los tests se sustituyen por dobles. */
 export type ActionDeps = {
   ensureSession: () => Promise<string>;
+  renewSession: () => Promise<string>;
   rpc: (fn: string, args: Record<string, unknown>) => PromiseLike<RpcResponse>;
 };
 
 const defaultDeps: ActionDeps = {
   ensureSession: () => ensureSession(),
+  renewSession: () => renewSession(),
   rpc: (fn, args) => getSupabase().rpc(fn, args),
 };
 
@@ -327,7 +329,11 @@ async function call(
 ): Promise<ActionResult<unknown>> {
   try {
     await deps.ensureSession();
-    const { data, error } = await deps.rpc(fn, args);
+    let { data, error } = await deps.rpc(fn, args);
+    if (error && isOrphanSession(error.message)) {
+      await deps.renewSession();
+      ({ data, error } = await deps.rpc(fn, args));
+    }
     if (error) return { ok: false, error: toActionError(error.message) };
     return { ok: true, data };
   } catch (thrown) {
@@ -340,6 +346,14 @@ export function toActionError(message: string): ActionError {
   if (isErrorCode(message)) return message;
   if (isNetworkFailure(message)) return 'offline';
   return 'unknown';
+}
+
+/**
+ * El usuario de la sesión guardada ya no existe en el servidor (se borró), pero su token sigue
+ * siendo válido: al apuntarlo como jugador falla la referencia a auth.users.
+ */
+function isOrphanSession(message: string): boolean {
+  return message.includes('room_players_user_id_fkey');
 }
 
 function isNetworkFailure(message: string): boolean {

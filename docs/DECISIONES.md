@@ -1,5 +1,11 @@
 # Decisiones
 
+## 2026-12-13 · D.9 · Sesión anónima cuyo usuario ya no existe
+
+En producción, crear sala daba "Algo ha fallado" con un 409 de `create_room`. El navegador guardaba una sesión anónima cuyo usuario ya no estaba en `auth.users`: el token sigue siendo válido hasta caducar, así que el servidor lo acepta, pero al apuntar al jugador falla la referencia `room_players_user_id_fkey`. `ensureSession` nunca lo notaba, porque reutiliza la sesión guardada sin preguntar al servidor.
+Se arregla en el cliente: si una RPC falla por esa referencia, se descarta la sesión solo en este navegador (`signOut` con `scope: 'local'`), se crea otra anónima y se reintenta una vez. Así llega a producción sin desplegar migraciones. A los dobles de dependencias de `src/lib/actions.test.ts` y `src/games/dados/actions.test.ts` se les añade `renewSession`; ninguna aserción existente cambia.
+Descartado: comprobar en `private.require_user` que el usuario existe y lanzar `not_authenticated`, porque exige desplegar una migración y además el cliente tendría que reaccionar igual.
+
 ## 2026-11-15 · D.8 · Animaciones que fallan en el móvil
 
 - **La tapa del reparto y «Ver mi carta» llevan `touch-action: none`.** Con el dedo puesto, al moverlo unos píxeles el navegador se quedaba el gesto (desplazar o tirar para recargar), lanzaba `pointercancel` y la tapa caía: en un móvil no se podía ver la palabra. Las e2e no lo veían porque pulsaban con el ratón o con un clic sin puntero. Se añade la 43.3 con toques reales que mueven el dedo. Contrapartida: la página no se desplaza arrastrando sobre la tapa; sí desde la cabecera, los avatares o el pie.
