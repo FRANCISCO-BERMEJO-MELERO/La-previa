@@ -1,5 +1,9 @@
 # Decisiones
 
+## 2026-12-17 · 57 · A solas: validación
+
+- **Las e2e de A solas corren quietas.** El proyecto `movimiento` es una partida por juego de sala. Se pasaron una vez aparte con movimiento; la del arrastre espera a que la carta vuelva, para que valga en los dos casos.
+
 ## 2026-12-16 · 55.1 · A solas: reglas en el cliente y excepciones de interfaz
 
 - **Las reglas de sudoku y solitario viven en el cliente, en `src/solo/`.** Fran aprueba la excepción a `CLAUDE.md`: la regla evita trampas entre jugadores y aquí solo hay uno. Los juegos de sala no cambian.

@@ -1,5 +1,43 @@
 # Informe final
 
+## A solas (fases 55 a 57)
+
+Estado al cerrar `docs/PLAN-11.md`, el 17 de diciembre de 2026.
+
+### Resumen
+
+Hay una sección nueva para jugar sin grupo, con sudoku y solitario de baraja española. Se entra desde el inicio, no crea sala ni identidad y funciona sin conexión una vez abierta. La partida se guarda en el móvil a cada jugada.
+
+| Comprobación                             | Resultado                             |
+| ---------------------------------------- | ------------------------------------- |
+| `npm run check` (lint, tipos, unitarios) | 1087 tests en 94 archivos, sin avisos |
+| `npm run test:e2e`                       | 53 pruebas quietas y 7 con movimiento |
+| E2E de A solas con movimiento, aparte    | 10 pruebas                            |
+| `npm run build`                          | Termina; ver incidencias              |
+
+No hay cambios de SQL, así que `test:db` no se ha pasado.
+
+### Qué está hecho
+
+- **Sudoku**: tres niveles con solución única. Fácil y medio salen sin adivinar.
+- **Solitario**: siete columnas cambiando de palo, tocando o arrastrando, con deshacer, aviso de que no quedan jugadas y «Terminar».
+- **Pruebas**: reglas (200 sudokus por nivel), pantallas, y e2e de partidas completas, recarga, sin conexión, teclado, arrastre, datos guardados estropeados y desborde a 360, 390 y 430 px.
+
+### Qué no está hecho o no se ha podido verificar
+
+- **No se ha jugado en móviles reales.** El arrastre se ha probado con ratón, no con el dedo.
+- **No todos los repartos del solitario tienen solución.** En la simulación la tenían al menos el 96,5 % de 400.
+- **El repaso visual frente a la maqueta se ha hecho a 390 px**, mirando capturas.
+
+### Incidencias
+
+- **`next build` y `next dev` se cortan a veces con un aviso de vulnerabilidad de Next 16.4.3** y terminan bien al repetirlos. La versión no se ha cambiado en esta rama.
+
+### Qué revisar primero
+
+1. **El solitario en tu móvil**: arrastrar, y si las cartas se leen bien con columnas largas.
+2. **El nivel Difícil del sudoku**, por si se pasa o se queda corto.
+
 ## Cuela la mentira (fases 47 a 51)
 
 Estado al cerrar `docs/PLAN-9.md`, el 2 de noviembre de 2026.
