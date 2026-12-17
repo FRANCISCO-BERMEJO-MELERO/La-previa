@@ -504,7 +504,7 @@ Plan: `docs/PLAN-11.md`. Las fases 52 a 54 están en la rama de `docs/PLAN-10.md
 
 ## Fase 57 · A solas: validación y cierre
 
-- [ ] 57.1 E2E de los dos juegos, teclado, arrastre, sin conexión y 360, 390 y 430 px
+- [x] 57.1 E2E de los dos juegos, teclado, arrastre, sin conexión y 360, 390 y 430 px
 - [ ] 57.2 Tests de componentes y repaso visual frente a la maqueta
 - [ ] 57.3 `test:e2e` completo y `build`; `docs/INFORME.md` y README
 
