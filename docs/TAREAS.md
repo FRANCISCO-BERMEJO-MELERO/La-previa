@@ -491,6 +491,25 @@ Aceptación: `test:db` pasa.
 
 Aceptación: `check`, `test:db`, `test:e2e` y `build` pasan sin avisos.
 
+## Fase 55 · A solas: reglas
+
+Plan: `docs/PLAN-11.md`. Las fases 52 a 54 están en la rama de `docs/PLAN-10.md`.
+
+- [x] 55.1 Especificación, maqueta, plan y decisiones
+- [ ] 55.2 Partida guardada en el móvil y reglas de sudoku y solitario, con tests
+
+## Fase 56 · A solas: pantallas
+
+- [ ] 56.1 Entrada en el inicio, sección, sudoku y solitario
+
+## Fase 57 · A solas: validación y cierre
+
+- [ ] 57.1 E2E de los dos juegos, teclado, arrastre, sin conexión y 360, 390 y 430 px
+- [ ] 57.2 Tests de componentes y repaso visual frente a la maqueta
+- [ ] 57.3 `test:e2e` completo y `build`; `docs/INFORME.md` y README
+
+Aceptación: `check`, `test:e2e` y `build` pasan sin avisos.
+
 ## Bloqueos
 
 - Ninguno. (Resuelto: Docker Desktop instalado. Su `docker.exe` está en `AppData\Local\Programs\DockerDesktop\resources\bin` y no en el PATH de Git Bash, pero la CLI de Supabase lo encuentra.)
