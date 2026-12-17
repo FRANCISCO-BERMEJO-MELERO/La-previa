@@ -1166,6 +1166,108 @@ export const copy = {
   },
 
   // Solo para la página interna de componentes, que no existe en producción.
+  solo: {
+    enter: 'Juega a solas',
+    title: 'A solas',
+    intro: 'Sin sala ni código. Lo que dejes a medias se guarda en este móvil.',
+    home: 'Inicio',
+    help: 'Cómo se juega',
+    understood: 'Entendido',
+    unfinished: 'A medias',
+    undo: 'Deshacer',
+    otherGame: 'Elegir otro juego',
+    sudoku: {
+      name: 'Sudoku',
+      description: 'Del 1 al 9, sin repetir y sin prisa.',
+      details: 'Tres niveles',
+      resume: (level: string, cells: number) =>
+        cells === 1
+          ? `Seguir: ${level}, te queda 1 casilla`
+          : `Seguir: ${level}, te quedan ${String(cells)} casillas`,
+      levels: {
+        facil: { name: 'Fácil', text: 'Para un rato en el metro' },
+        medio: { name: 'Medio', text: 'Hay que pararse a mirar' },
+        dificil: { name: 'Difícil', text: 'Con notas y paciencia' },
+      },
+      levelLegend: 'Nivel',
+      start: 'Empezar',
+      pill: (level: string) => `Sudoku · ${level}`,
+      board: 'Tablero',
+      cell: (row: number, column: number, value: string) =>
+        `Fila ${String(row)}, columna ${String(column)}: ${value}`,
+      emptyCell: 'vacía',
+      notedCell: (notes: readonly number[]) => `notas ${notes.join(', ')}`,
+      wrongCell: (value: number) => `${String(value)}, mal`,
+      clear: 'Borrar',
+      notes: 'Notas',
+      check: 'Comprobar',
+      other: 'Otro',
+      left: (digits: number) => (digits > 0 ? `×${String(digits)}` : 'ya'),
+      digit: (digit: number, left: number) =>
+        left === 1 ? `${String(digit)}, queda 1` : `${String(digit)}, quedan ${String(left)}`,
+      notices: {
+        pick: 'Toca una casilla para empezar',
+        pickFirst: 'Elige antes una casilla',
+        given: 'Ese número venía puesto',
+        clearFirst: 'Borra el número para poner notas',
+        mismatch: 'Algo no cuadra. Pulsa «Comprobar».',
+        fine: 'De momento, todo bien',
+        wrong: (cells: number) =>
+          cells === 1
+            ? 'Hay un número que no va ahí'
+            : `Hay ${String(cells)} números que no van ahí`,
+      },
+      replace: {
+        title: '¿Dejas este sudoku?',
+        text: 'Se borra lo que llevas y eliges uno nuevo.',
+        confirm: 'Elegir otro',
+        cancel: 'Seguir con este',
+      },
+      solved: 'Sudoku resuelto',
+      solvedLevel: (level: string) => `Nivel ${level}`,
+      again: 'Otro sudoku',
+      howTo: [
+        'Rellena las casillas vacías con números del 1 al 9.',
+        'Ningún número se repite en su fila, en su columna ni en su cuadro de 3 × 3.',
+        'Con «Notas» apuntas en pequeño los números que dudas.',
+        'Si repites un número, se pone en rojo. «Comprobar» te dice cuáles no van ahí.',
+      ],
+    },
+    solitario: {
+      name: 'Solitario',
+      description: 'El de toda la vida, con la baraja española.',
+      details: '40 cartas, siete columnas',
+      resume: (cards: number) => `Seguir: llevas ${String(cards)} de 40 cartas arriba`,
+      suits: { oros: 'oros', copas: 'copas', espadas: 'espadas', bastos: 'bastos' },
+      ranks: ['As', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Sota', 'Caballo', 'Rey'],
+      card: (rank: string, suit: string) => `${rank} de ${suit}`,
+      foundation: (suit: string) => `Hueco de ${suit}, vacío`,
+      emptyColumn: (column: number) => `Columna ${String(column)}, vacía`,
+      stock: (cards: number) => `Sacar del mazo: quedan ${String(cards)}`,
+      restock: 'Volver a pasar el mazo',
+      noStock: 'Mazo vacío',
+      pickTarget: 'Elige dónde va',
+      stuck: 'No quedan jugadas. Deshaz o reparte otra vez.',
+      other: 'Repartir otra',
+      finish: 'Terminar',
+      replace: {
+        title: '¿Repartir otra vez?',
+        text: 'Se recogen las cartas y pierdes esta partida.',
+        confirm: 'Repartir',
+        cancel: 'Seguir con esta',
+      },
+      solved: 'Te ha salido',
+      solvedSeal: 'Los cuatro palos',
+      howTo: [
+        'Sube cada palo a su hueco de arriba, del as al rey.',
+        'En las columnas, las cartas bajan de una en una y cambiando de palo: sobre un siete de copas va un seis que no sea de copas.',
+        'No hay ochos ni nueves: sobre la sota va el siete.',
+        'En una columna vacía solo entra un rey.',
+        'El mazo se pasa las veces que quieras.',
+      ],
+    },
+  },
+
   dev: {
     title: 'Componentes',
     sections: {

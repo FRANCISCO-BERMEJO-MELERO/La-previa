@@ -500,7 +500,7 @@ Plan: `docs/PLAN-11.md`. Las fases 52 a 54 están en la rama de `docs/PLAN-10.md
 
 ## Fase 56 · A solas: pantallas
 
-- [ ] 56.1 Entrada en el inicio, sección, sudoku y solitario
+- [x] 56.1 Entrada en el inicio, sección, sudoku y solitario
 
 ## Fase 57 · A solas: validación y cierre
 

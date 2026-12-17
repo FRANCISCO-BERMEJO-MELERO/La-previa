@@ -1,4 +1,5 @@
 import type { SubmitEvent } from 'react';
+import Link from 'next/link';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { Pill } from '@/components/Pill';
@@ -6,6 +7,7 @@ import { Screen } from '@/components/Screen';
 import { TextField } from '@/components/TextField';
 import { copy } from '@/lib/copy';
 import { ROOM_CODE_LENGTH } from '@/lib/room-code';
+import { CardPair } from '@/solo/solitario/CardArt';
 
 type HomeScreenProps = {
   code: string;
@@ -31,6 +33,13 @@ export function HomeScreen({
 
   return (
     <Screen brand={copy.brand} bare>
+      <Link
+        href="/a-solas"
+        className="flex h-13 items-center gap-2.5 self-end rounded-button bg-ink pr-4 pl-2 font-display text-base uppercase text-ground"
+      >
+        <CardPair />
+        {copy.solo.enter}
+      </Link>
       <div className="flex flex-1 flex-col justify-center gap-4">
         <Pill tone="tomato" tilted>
           {copy.home.tagline}
