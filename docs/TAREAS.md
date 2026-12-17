@@ -496,7 +496,7 @@ Aceptación: `check`, `test:db`, `test:e2e` y `build` pasan sin avisos.
 Plan: `docs/PLAN-11.md`. Las fases 52 a 54 están en la rama de `docs/PLAN-10.md`.
 
 - [x] 55.1 Especificación, maqueta, plan y decisiones
-- [ ] 55.2 Partida guardada en el móvil y reglas de sudoku y solitario, con tests
+- [x] 55.2 Partida guardada en el móvil y reglas de sudoku y solitario, con tests
 
 ## Fase 56 · A solas: pantallas
 
