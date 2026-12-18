@@ -29,7 +29,12 @@
   --radius-button: 16px;
   --radius-card: 20px;
   --radius-hero: 24px;
+  /* Cartas de la baraja: a 44 px de ancho, los demás radios las dejan redondas. */
+  --radius-naipe: 7px;
 
+  /* Notas del sudoku: nueve números dentro de una casilla. */
+  --text-note: 0.625rem;
+  --text-note--line-height: 1;
   --text-label: 0.8125rem;
   --text-label--line-height: 1.2;
   --text-md: 0.9375rem;
@@ -331,6 +336,13 @@
     transform: translate(-50%, -34px);
     opacity: 0;
   }
+}
+
+/* Reverso de las cartas de la baraja. */
+@utility dorso {
+  background: repeating-conic-gradient(var(--color-tomato) 0 25%, var(--color-ground) 0 50%) 50% /
+    10px 10px;
+  box-shadow: inset 0 0 0 2px var(--color-paper);
 }
 
 /* La tapa del reparto (docs/PLAN-8.md §8): se levanta mientras se mantiene pulsada. */

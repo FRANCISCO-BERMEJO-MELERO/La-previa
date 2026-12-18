@@ -1,5 +1,18 @@
 # Decisiones
 
+## 2026-12-17 · 57 · A solas: validación
+
+- **Las e2e de A solas corren quietas.** El proyecto `movimiento` es una partida por juego de sala. Se pasaron una vez aparte con movimiento; la del arrastre espera a que la carta vuelva, para que valga en los dos casos.
+
+## 2026-12-16 · 55.1 · A solas: reglas en el cliente y excepciones de interfaz
+
+- **Las reglas de sudoku y solitario viven en el cliente, en `src/solo/`.** Fran aprueba la excepción a `CLAUDE.md`: la regla evita trampas entre jugadores y aquí solo hay uno. Los juegos de sala no cambian.
+- **Casillas de unos 37 px a 360 de ancho y cartas solapadas,** por debajo de los 44 px táctiles: nueve casillas de 44 no caben. «Deshacer» arregla un toque equivocado.
+- **Bordes de 1 y 2 px** en el tablero y las cartas: con 3 no cabe el dibujo.
+- **Estilos puestos desde JavaScript** solo al arrastrar una carta: su posición depende del dedo.
+
+Descartado: llevar estos juegos por RPC, porque obligaría a crear sala e identidad y a tener conexión.
+
 ## 2026-12-13 · D.9 · Sesión anónima cuyo usuario ya no existe
 
 En producción, crear sala daba "Algo ha fallado" con un 409 de `create_room`. El navegador guardaba una sesión anónima cuyo usuario ya no estaba en `auth.users`: el token sigue siendo válido hasta caducar, así que el servidor lo acepta, pero al apuntar al jugador falla la referencia `room_players_user_id_fkey`. `ensureSession` nunca lo notaba, porque reutiliza la sesión guardada sin preguntar al servidor.

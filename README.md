@@ -19,11 +19,14 @@ Trae **ocho juegos**. Seis son de 3 a 16 jugadores; El lobo, de 4 a 16, y A dado
 | [Palabras prohibidas](#palabras-prohibidas)                | 3–16      | Uno describe una palabra sin decir las cinco prohibidas. Los demás adivinan.      |
 | [A dados](#a-dados)                                        | 2 o 4     | Coloca dados en tus columnas y rompe los del rival.                               |
 
+Y si no hay grupo, **[A solas](#a-solas)**: sudoku y solitario de baraja española, sin sala, sin código y sin conexión una vez abiertos.
+
 ## Índice
 
 - [Cómo se juega una noche](#cómo-se-juega-una-noche)
 - [La sala](#la-sala)
 - [Los juegos](#los-juegos)
+- [A solas](#a-solas)
 - [Pensada para una fiesta de verdad](#pensada-para-una-fiesta-de-verdad)
 - [Cómo funciona por dentro](#cómo-funciona-por-dentro)
 - [Pruebas](#pruebas)
@@ -160,6 +163,15 @@ Un duelo de dados en 1 contra 1 o 2 contra 2. Cada bando tiene un tablero de tre
 
 En 2 contra 2 cada equipo comparte tablero y marcador, y los turnos van uno de cada equipo, alternando también dentro del equipo. El anfitrión elige la modalidad y quién juega en cada equipo; los demás miran la partida en directo. Si un jugador se va, gana el otro bando por abandono.
 
+## A solas
+
+Desde **Juega a solas**, en el inicio. No hay sala ni identidad: la partida vive en el móvil, se guarda a cada jugada y se retoma donde se dejó.
+
+- **Sudoku.** Tres niveles, siempre con una sola solución. Con notas, deshacer, aviso de números repetidos y «Comprobar» para saber cuáles no van ahí.
+- **Solitario.** Baraja española de 40 cartas y siete columnas, que bajan cambiando de palo. Se juega tocando o arrastrando, y el mazo se pasa las veces que haga falta.
+
+Los dos se pueden jugar enteros con el teclado.
+
 ## Pensada para una fiesta de verdad
 
 En una fiesta, los móviles se bloquean, cambian de wifi a datos y alguien abre WhatsApp a mitad de ronda. Eso es lo normal, no la excepción:
@@ -248,7 +260,8 @@ Para publicarla en Supabase y Vercel, sigue [`docs/DESPLIEGUE.md`](docs/DESPLIEG
 
 ```
 src/
-  app/             Rutas de Next: / (inicio) y /sala/[code]; Room elige el juego por game.type
+  app/             Rutas de Next: / (inicio), /a-solas y /sala/[code]; Room elige el juego por
+                     game.type
   games/           Una carpeta por juego; ninguna importa de la carpeta de otro juego
     impostor/        El impostor: qué pantalla toca (view.ts, función pura), datos y pantallas
     probable/        ¿Quién es más probable que…?
@@ -261,6 +274,8 @@ src/
     dados/           A dados: equipos de la sala, dados, tableros y resultado
     rounds/          Lo que comparten los juegos por rondas: espera de respuestas, lista para
                        votar, resultado con clasificación y controles de quien lleva la fase
+  solo/            A solas: sudoku y solitario. Únicos juegos con las reglas en el cliente, porque
+                     no hay a quién hacer trampas; la partida se guarda en el móvil
   screens/         Pantallas de la plataforma (inicio, nombre, selector, sala de espera, entrar
                      tarde) y diálogos: solo presentación
   components/      Componentes base de Verbena (botón, tarjeta, píldora, avatar…)
@@ -290,7 +305,7 @@ public/avatars/    Imágenes de los avatares
 
 ## Documentación
 
-- **Qué se construye y por qué:** [`docs/CONTEXTO.md`](docs/CONTEXTO.md) (plataforma y El impostor), [`docs/JUEGOS.md`](docs/JUEGOS.md) (¿Quién es más probable que…?, ¿Quién lo dijo? y Una sola pista), [`docs/JUEGOS-2.md`](docs/JUEGOS-2.md) (¿Qué prefieres? y Palabras prohibidas), [`docs/MEJORAS.md`](docs/MEJORAS.md) (lo que se añadió tras probarla en grupo), [`docs/PLAN-5.md`](docs/PLAN-5.md) (El lobo, con las ilustraciones de sus cartas) y [`docs/PLAN-7.md`](docs/PLAN-7.md) (A dados).
+- **Qué se construye y por qué:** [`docs/CONTEXTO.md`](docs/CONTEXTO.md) (plataforma y El impostor), [`docs/JUEGOS.md`](docs/JUEGOS.md) (¿Quién es más probable que…?, ¿Quién lo dijo? y Una sola pista), [`docs/JUEGOS-2.md`](docs/JUEGOS-2.md) (¿Qué prefieres? y Palabras prohibidas), [`docs/MEJORAS.md`](docs/MEJORAS.md) (lo que se añadió tras probarla en grupo), [`docs/PLAN-5.md`](docs/PLAN-5.md) (El lobo, con las ilustraciones de sus cartas), [`docs/PLAN-7.md`](docs/PLAN-7.md) (A dados) y [`docs/PLAN-11.md`](docs/PLAN-11.md) (A solas).
 - **En qué orden se hizo:** [`docs/PLAN.md`](docs/PLAN.md) a [`docs/PLAN-7.md`](docs/PLAN-7.md), con el estado en [`docs/TAREAS.md`](docs/TAREAS.md).
 - **Contenido para revisar:** [`docs/PALABRAS.md`](docs/PALABRAS.md), [`docs/PREGUNTAS.md`](docs/PREGUNTAS.md) (preguntas y dilemas) y [`docs/TARJETAS.md`](docs/TARJETAS.md).
 - **Aspecto:** [`docs/referencia-pantallas.html`](docs/referencia-pantallas.html), la referencia visual del sistema Verbena.
